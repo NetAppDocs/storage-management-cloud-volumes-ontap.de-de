@@ -479,7 +479,14 @@ In dieser Tabelle können Sie die VM-Variante und die Anzahl der von ihnen unter
 
 Informationen zur Unterstützung von Google Cloud-Regionen finden Sie unter https://www.netapp.com/cloud-volumes-ontap/supported-regions/["Cloud Volumes Globale Regionen"^].
 
-.Weiterführende Links
+
+NOTE: Wenn Sie eine Datengrenze verwenden, um Anforderungen an den Datenstandort zu erfüllen, gelten zusätzliche regionale Beschränkungen. Weitere Informationen finden Sie unter link:task-data-boundary-gcp.html["Cloud Volumes ONTAP mit einer Google Cloud Datengrenze konfigurieren"].
+
+
+
+[[more-information]]
+== Weitere Informationen
+
 * https://cloud.google.com/compute/docs/disks/["Google Cloud-Dokumentation: Speicheroptionen"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n1_machines["Google Cloud-Dokumentation: Allgemeine Maschinentypen der N1-Serie"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n2_series["Google Cloud-Dokumentation: Allgemeine Maschinentypen der N2-Serie"^]

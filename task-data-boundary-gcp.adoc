@@ -1,0 +1,64 @@
+---
+sidebar: sidebar 
+permalink: task-data-boundary-gcp.html 
+keywords: regulatory requirements, assured workloads, data boundary, eu data boundary, data residency requirements, deployment manager permissions, data sovereignty 
+summary: Zur Erfüllung der Anforderungen an Datenresidenz und Zugriffsleitplanken lässt sich Cloud Volumes ONTAP in einem Google Cloud Projekt einsetzen, das von einem Assured Workloads Kontrollpaket kontrolliert wird. 
+---
+= Cloud Volumes ONTAP mit einer Google Cloud Datengrenze konfigurieren
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Wenn Ihr Unternehmen regulatorische Anforderungen hat, die Datenresidenz und Zugriffsleitplanken kontrollieren, kann Cloud Volumes ONTAP in einem Google Cloud-Projekt eingesetzt werden, das von einem Assured Workloads-Kontrollpaket kontrolliert wird. Mit einem Assured Workloads-Kontrollpaket verbleiben die Daten in Ihrem Projekt und in der Region, die Sie auswählen, sofern Sie keine regionsübergreifende Replikation konfigurieren. Cloud Volumes ONTAP setzt Knoten, Datenträger und Tiering-Buckets nur in Regionen ein, die durch die Unternehmensrichtlinien von Assured Workloads erzwungen werden.
+
+Die Unterstützung für Google Cloud-Datengrenzen verursacht keine zusätzlichen Kosten für Cloud Volumes ONTAP-Lizenzen oder Funktionen. Ihre Cloud Volumes ONTAP-Lizenz und die Gebühren für die Google Cloud-Infrastruktur gelten weiterhin. Google verwaltet die Lizenzierung und Supportbedingungen für Assured Workloads separat. Sie behalten die Kontrolle über Ihre Verschlüsselungsschlüssel, wenn Sie kundenseitig verwaltete Schlüssel in Google Cloud KMS oder einen externen Schlüsselmanager über KMIP verwenden.
+
+
+
+[[supported-control-packages]]
+== Unterstützte Steuerungspakete
+
+Derzeit unterstützt Cloud Volumes ONTAP die link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary["Kontrollpaket für EU Data Boundary"^]. Ihr Deployment sollte mit den Regionen im EU Boundary control package übereinstimmen.
+
+
+
+[[permissions]]
+== Berechtigungen
+
+* Deaktivierung der Deployment Manager API.
+* Es ist erforderlich, alle IAM-Berechtigungen des Deployment Manager in link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts["das Dienstkonto"^] zu entfernen.
++
+
+TIP: Eine Übersicht der erforderlichen Berechtigungen für das Dienstkonto ist unter link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html["Google Cloud Berechtigungen"^] verfügbar.
+
+
+
+
+
+[[deployment-requirements]]
+== Bereitstellungsanforderungen
+
+Wenn Sie kundenseitig verwaltete Verschlüsselungsschlüssel verwenden, ist der Cloud KMS Ring in einer unterstützten Region für die Datengrenze zu provisionieren, und dem Cloud Volumes ONTAP Servicekonto ist Zugriff zu gewähren. Weitere Informationen finden Sie unter link:task-setting-up-gcp-encryption.html["Verwendung kundenverwalteter Verschlüsselungsschlüssel mit Cloud Volumes ONTAP"].
+
+
+
+[[configure-the-assured-workloads-folder]]
+== Konfiguration des Ordners „Assured Workloads“
+
+Zur Konfiguration einer Datengrenze für Ihr Cloud Volumes ONTAP Deployment für Google Cloud wird ein Assured Workloads Ordner erstellt. Cloud Volumes ONTAP wird in einem Projekt in diesem Ordner in einer Region eingesetzt, die das Kontrollpaket zulässt. Weitere Informationen sind unter link:https://docs.cloud.google.com/assured-workloads/docs/create-folder["Neuen Ordner für Assured Workloads erstellen"^] verfügbar.
+
+Google Cloud setzt die im Paket festgelegten Kontrollen, wie z. B. zulässige Regionen und Services, für die Projekte in diesem Ordner durch. Netzwerk-, Verschlüsselungsschlüssel- und Zugriffskonfigurationen müssen innerhalb der Grenzen und der zulässigen Regionen bleiben.
+
+.Ähnliche Informationen
+* link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries["Datengrenzen von Google Cloud"]
+* link:https://docs.cloud.google.com/assured-workloads/docs/create-folder["Neuen Ordner für Assured Workloads erstellen"^]
+* link:task-planning-your-config-gcp.html["Planen Sie Ihre Cloud Volumes ONTAP Konfiguration in Google Cloud"]
+* link:task-deploying-gcp.html["Starten Sie Cloud Volumes ONTAP in Google Cloud"]
+* link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts["Zugriff auf Dienstkonten in Google Cloud verwalten"^]
+* link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html["Google Cloud Berechtigungen"^]
+
