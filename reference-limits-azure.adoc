@@ -100,7 +100,7 @@ Die Grenzwerte schließen die Root-Disk, die Core-Disk und den VNVRAM nicht ein.
 * Sie können die maximale Systemkapazität sehen, wenn Sie nur Festplatten verwenden und wenn Sie Festplatten und Cold Data Tiering auf Objektspeicher verwenden.
 * Einzelknoten- und HA-Systeme, die verwaltete Festplatten verwenden, haben maximal 32 TiB pro Festplatte. Die Anzahl der unterstützten Festplatten variiert je nach VM-Größe.
 * HA-Systeme, die Seitenblobs verwenden, haben maximal 8 TiB pro Seitenblob. Die Anzahl der unterstützten Festplatten variiert je nach VM-Größe.
-* Die für Einzelknotensysteme mit bestimmten VM-Größen angegebene Festplattengrenze von 896 TiB ist das _getestete_ Limit.
+* Die für Einzelknoten- und HA-Systeme angegebene Festplattengrenze von 896 TiB für bestimmte VM-Größen ist die _getestete_ Grenze.
 
 
 
@@ -119,7 +119,7 @@ NOTE: Informationen zu den maximalen Systemkapazitäten und Daten-Tiering-Kapazi
 
 [cols="14,20,31"]
 |===
-| VM-Größe | Maximale Anzahl Datenträger pro Knoten | Maximale Systemkapazität nur mit Festplatten 
+| VM-Größe | Maximale Anzahl der pro Knoten unterstützten Datenträger | Maximale Systemkapazität nur mit Festplatten 
 
 
 | DS4_v2 | 29 | 896 TiB 
@@ -167,6 +167,21 @@ NOTE: Informationen zu den maximalen Systemkapazitäten und Daten-Tiering-Kapazi
 | E80ids_v4 | 61 | 896 TiB 
 
 
+| E8bds_v5 | 13 | 416 TiB 
+
+
+| E16bds_v5 | 28 | 896 TiB 
+
+
+| E32bds_v5 | 28 | 896 TiB 
+
+
+| E48bds_v5 | 28 | 896 TiB 
+
+
+| E64bds_v5 | 28 | 896 TiB 
+
+
 | E4ds_v5 | 5 | 160 TiB 
 
 
@@ -185,7 +200,179 @@ NOTE: Informationen zu den maximalen Systemkapazitäten und Daten-Tiering-Kapazi
 | E64ds_v5 | 29 | 896 TiB 
 
 
+| E104ids_v5 | 61 | 896 TiB 
+
+
+| E4ds_v6 | 9 | 288 TiB 
+
+
+| E20ds_v6 | 45 | 896 TiB 
+
+
+| E32ds_v6 | 61 | 896 TiB 
+
+
+| E48ds_v6 | 61 | 896 TiB 
+
+
+| E64ds_v6 | 61 | 896 TiB 
+
+
 | L8s_v3 | 12 | 384 TiB 
+
+
+| L16s_v3 | 28 | 896 TiB 
+
+
+| L32s_v3 | 28 | 896 TiB 
+
+
+| L48s_v3 | 28 | 896 TiB 
+
+
+| L64s_v3 | 28 | 896 TiB 
+|===
+
+
+==== HA-Paare in einer einzelnen Verfügbarkeitszone mit gemeinsam genutzten verwalteten Datenträgern
+
+[cols="14,20,31"]
+|===
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten | Maximale Systemkapazität nur mit Festplatten 
+
+
+| E8ds_v4 | 12 | 384 TiB 
+
+
+| E32ds_v4 | 28 | 896 TiB 
+
+
+| E48ds_v4 | 28 | 896 TiB 
+
+
+| E80ids_v4 | 28 | 896 TiB 
+
+
+| E8bds_v5 | 12 | 384 TiB 
+
+
+| E16bds_v5 | 28 | 896 TiB 
+
+
+| E32bds_v5 | 28 | 896 TiB 
+
+
+| E48bds_v5 | 28 | 896 TiB 
+
+
+| E64bds_v5 | 28 | 896 TiB 
+
+
+| E8ds_v5 | 12 | 384 TiB 
+
+
+| E20ds_v5 | 28 | 896 TiB 
+
+
+| E32ds_v5 | 28 | 896 TiB 
+
+
+| E48ds_v5 | 28 | 896 TiB 
+
+
+| E64ds_v5 | 28 | 896 TiB 
+
+
+| E104ids_v5 | 61 | 896 TiB 
+
+
+| E20ds_v6 | 45 | 896 TiB 
+
+
+| E32ds_v6 | 61 | 896 TiB 
+
+
+| E48ds_v6 | 61 | 896 TiB 
+
+
+| E64ds_v6 | 61 | 896 TiB 
+
+
+| L16s_v3 | 28 | 896 TiB 
+
+
+| L32s_v3 | 28 | 896 TiB 
+
+
+| L48s_v3 | 28 | 896 TiB 
+
+
+| L64s_v3 | 28 | 896 TiB 
+|===
+
+
+==== HA-Paare in mehreren Verfügbarkeitszonen mit gemeinsam genutzten verwalteten Datenträgern
+
+[cols="14,20,31"]
+|===
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten | Maximale Systemkapazität nur mit Festplatten 
+
+
+| E8bds_v5 | 12 | 384 TiB 
+
+
+| E16bds_v5 | 28 | 896 TiB 
+
+
+| E32bds_v5 | 28 | 896 TiB 
+
+
+| E48bds_v5 | 28 | 896 TiB 
+
+
+| E64bds_v5 | 28 | 896 TiB 
+
+
+| E8ds_v4 | 12 | 384 TiB 
+
+
+| E32ds_v4 | 28 | 896 TiB 
+
+
+| E48ds_v4 | 28 | 896 TiB 
+
+
+| E80ids_v4 | 28 | 896 TiB 
+
+
+| E8ds_v5 | 12 | 384 TiB 
+
+
+| E20ds_v5 | 28 | 896 TiB 
+
+
+| E32ds_v5 | 28 | 896 TiB 
+
+
+| E48ds_v5 | 28 | 896 TiB 
+
+
+| E64ds_v5 | 28 | 896 TiB 
+
+
+| E104ids_v5 | 61 | 896 TiB 
+
+
+| E20ds_v6 | 45 | 896 TiB 
+
+
+| E32ds_v6 | 61 | 896 TiB 
+
+
+| E48ds_v6 | 61 | 896 TiB 
+
+
+| E64ds_v6 | 61 | 896 TiB 
 
 
 | L16s_v3 | 28 | 896 TiB 
@@ -205,7 +392,7 @@ NOTE: Informationen zu den maximalen Systemkapazitäten und Daten-Tiering-Kapazi
 
 [cols="14,20,31"]
 |===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair | Maximale Systemkapazität nur mit Festplatten 
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten | Maximale Systemkapazität nur mit Festplatten 
 
 
 | DS4_v2 | 29 | 232 TiB 
@@ -239,100 +426,21 @@ NOTE: Informationen zu den maximalen Systemkapazitäten und Daten-Tiering-Kapazi
 
 
 | E80ids_v4 | 61 | 488 TiB 
-|===
 
 
-==== HA-Paare in einer einzelnen Verfügbarkeitszone mit gemeinsam genutzten verwalteten Datenträgern
-
-[cols="14,20,31"]
-|===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair | Maximale Systemkapazität nur mit Festplatten 
+| E8ds_v5 | 13 | 104 TiB 
 
 
-| E8ds_v4 | 12 | 384 TiB 
+| E20ds_v5 | 29 | 232 TiB 
 
 
-| E32ds_v4 | 28 | 896 TiB 
+| E32ds_v5 | 29 | 232 TiB 
 
 
-| E48ds_v4 | 28 | 896 TiB 
+| E48ds_v5 | 29 | 232 TiB 
 
 
-| E80ids_v4 | 28 | 896 TiB 
-
-
-| E8ds_v5 | 12 | 384 TiB 
-
-
-| E20ds_v5 | 28 | 896 TiB 
-
-
-| E32ds_v5 | 28 | 896 TiB 
-
-
-| E48ds_v5 | 28 | 896 TiB 
-
-
-| E64ds_v5 | 28 | 896 TiB 
-
-
-| L16s_v3 | 28 | 896 TiB 
-
-
-| L32s_v3 | 28 | 896 TiB 
-
-
-| L48s_v3 | 28 | 896 TiB 
-
-
-| L64s_v3 | 28 | 896 TiB 
-|===
-
-
-==== HA-Paare in mehreren Verfügbarkeitszonen mit gemeinsam genutzten verwalteten Datenträgern
-
-[cols="14,20,31"]
-|===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair | Maximale Systemkapazität nur mit Festplatten 
-
-
-| E8ds_v4 | 12 | 384 TiB 
-
-
-| E32ds_v4 | 28 | 896 TiB 
-
-
-| E48ds_v4 | 28 | 896 TiB 
-
-
-| E80ids_v4 | 28 | 896 TiB 
-
-
-| E8ds_v5 | 12 | 384 TiB 
-
-
-| E20ds_v5 | 28 | 896 TiB 
-
-
-| E32ds_v5 | 28 | 896 TiB 
-
-
-| E48ds_v5 | 28 | 896 TiB 
-
-
-| E64ds_v5 | 28 | 896 TiB 
-
-
-| L16s_v3 | 28 | 896 TiB 
-
-
-| L32s_v3 | 28 | 896 TiB 
-
-
-| L48s_v3 | 28 | 896 TiB 
-
-
-| L64s_v3 | 28 | 896 TiB 
+| E64ds_v5 | 29 | 232 TiB 
 |===
 
 
@@ -354,7 +462,7 @@ Einzelner Knoten hat zwei knotenbasierte Lizenzierungsoptionen: PAYGO Premium un
 ====
 [cols="14,20,31,33"]
 |===
-| VM-Größe | Maximale Anzahl Datenträger pro Knoten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Data Tiering 
+| VM-Größe | Maximale Anzahl der pro Knoten unterstützten Datenträger | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Datentiering 
 
 
 | DS5_v2 | 61 | 368 TiB | 368 TiB 
@@ -401,7 +509,7 @@ Einzelner Knoten hat zwei knotenbasierte Lizenzierungsoptionen: PAYGO Premium un
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| VM-Größe | Maximale Anzahl Datenträger pro Knoten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
+| VM-Größe | Maximale Anzahl der pro Knoten unterstützten Datenträger 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
 
 
 2+|  | *Nur die Festplatten* | *Festplatten + Data Tiering* | *Nur die Festplatten* | *Festplatten + Data Tiering* 
@@ -484,7 +592,7 @@ HA-Paare verfügen über zwei Konfigurationstypen: page blob und multiple availa
 ====
 [cols="14,20,31,33"]
 |===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Data Tiering 
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Datentiering 
 
 
 | DS5_v2 | 61 | 368 TiB | 368 TiB 
@@ -516,7 +624,7 @@ HA-Paare verfügen über zwei Konfigurationstypen: page blob und multiple availa
 ====
 [cols="14,20,31,33"]
 |===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Data Tiering 
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Datentiering 
 
 
 | E32ds_v4 | 28 | 368 TiB | 368 TiB 
@@ -545,7 +653,7 @@ HA-Paare verfügen über zwei Konfigurationstypen: page blob und multiple availa
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
 
 
 2+|  | *Nur die Festplatten* | *Festplatten + Data Tiering* | *Nur die Festplatten* | *Festplatten + Data Tiering* 
@@ -589,7 +697,7 @@ HA-Paare verfügen über zwei Konfigurationstypen: page blob und multiple availa
 ====
 [cols="10,18,18,18,18,18"]
 |===
-| VM-Größe | Maximale Anzahl an Datenträgern für ein HA pair 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
+| VM-Größe | Maximale Anzahl der für ein HA-Paar unterstützten Datenfestplatten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
 
 
 2+|  | *Nur die Festplatten* | *Festplatten + Data Tiering* | *Nur die Festplatten* | *Festplatten + Data Tiering* 

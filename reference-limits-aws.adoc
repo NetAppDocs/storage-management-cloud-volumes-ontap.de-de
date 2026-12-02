@@ -133,7 +133,7 @@ NOTE: Informationen zu maximalen Systemkapazitäten und Daten-Tiering-Kapazität
 |===
 
 
-| Instanz | Maximale Anzahl Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten 
+| Instanz | Maximale Anzahl unterstützter Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten 
 
 
 | c5-, m5- und r5-Instanzen | 21 | 336 TiB 
@@ -156,7 +156,7 @@ NOTE: Informationen zu maximalen Systemkapazitäten und Daten-Tiering-Kapazität
 |===
 
 
-| Instanz | Maximale Anzahl Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten 
+| Instanz | Maximale Anzahl unterstützter Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten 
 
 
 | c5-, m5- und r5-Instanzen | 18 | 288 TiB 
@@ -188,7 +188,7 @@ Die AWS Secret Cloud und Top Secret Cloud Regionen unterstützen den Kauf mehrer
 
 [cols="18,18,32,32"]
 |===
-| Instanz | Maximale Anzahl Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Data Tiering 
+| Instanz | Maximale Anzahl unterstützter Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Datentiering 
 
 
 | c5-, m5- und r5-Instanzen | 21 ^1^ | 336 TiB | 368 TiB 
@@ -210,7 +210,7 @@ Die AWS Secret Cloud und Top Secret Cloud Regionen unterstützen den Kauf mehrer
 
 [cols="18,18,16,16,16,16"]
 |===
-| Instanz | Maximale Anzahl Festplatten pro Knoten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
+| Instanz | Maximale Anzahl unterstützter Festplatten pro Knoten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
 
 
 2+|  | *Nur die Festplatten* | *Festplatten + Data Tiering* | *Nur die Festplatten* | *Festplatten + Data Tiering* 
@@ -235,7 +235,7 @@ Die AWS Secret Cloud und Top Secret Cloud Regionen unterstützen den Kauf mehrer
 
 [cols="18,18,32,32"]
 |===
-| Instanz | Maximale Anzahl Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Data Tiering 
+| Instanz | Maximale Anzahl unterstützter Festplatten pro Knoten | Maximale Systemkapazität nur mit Festplatten | Maximale Systemkapazität mit Festplatten und Datentiering 
 
 
 | c5-, m5- und r5-Instanzen | 18 ^1^ | 288 TiB | 368 TiB 
@@ -257,7 +257,7 @@ Die AWS Secret Cloud und Top Secret Cloud Regionen unterstützen den Kauf mehrer
 
 [cols="18,18,16,16,16,16"]
 |===
-| Instanz | Maximale Anzahl Festplatten pro Knoten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
+| Instanz | Maximale Anzahl unterstützter Festplatten pro Knoten 2+| Maximale Systemkapazität mit einer Lizenz 2+| Maximale Systemkapazität mit mehreren Lizenzen 
 
 
 2+|  | *Nur die Festplatten* | *Festplatten + Data Tiering* | *Nur die Festplatten* | *Festplatten + Data Tiering* 
@@ -332,7 +332,7 @@ Die unten aufgeführten Instanzen sind für die Instanzfamilien c5, m5 und r5.
 
 [cols="6*"]
 |===
-| Konfiguration | Instanztyp | Maximale Anzahl privater IPs pro Schnittstelle | Nach der Bereitstellung verbleibende IPs ^1^ | Maximale Anzahl an Storage-VMs ohne mgmt LIF ^2,3^ | Maximale Anzahl an Storage-VMs mit einem mgmt-LIF ^2,3^ 
+| Konfiguration | Instanztyp | Maximale Anzahl privater IP-Adressen pro Schnittstelle | Anzahl der nach Deployment verbleibenden IPs ^1^ | Maximale Anzahl von Storage VMs ohne mgmt LIF ^2,3^ | Maximale Anzahl von Storage VMs mit einer mgmt LIF ^2,3^ 
 
 
 .9+| *Einzelner Knoten* | *.xlarge | 15 | 9 | 10 | 5 
