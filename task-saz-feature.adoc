@@ -14,28 +14,35 @@ summary: Für das Deployment von Cloud Volumes ONTAP HA Knoten in separaten Fehl
 
 
 [role="lead"]
-Für das Einsetzen von Cloud Volumes ONTAP VM-Instanzen in Azure mit lokal redundantem Storage (LRS) in einzelnen Verfügbarkeitszonen (AZ) ist die Microsoft `Microsoft.Compute/VMOrchestratorZonalMultiFD`Funktion für Ihre Abonnements zu aktivieren. Im Hochverfügbarkeitsmodus (HA) ermöglicht diese Funktion das Einsetzen von Knoten in separaten Fehlerdomänen innerhalb derselben Verfügbarkeitszone.
+Voraussetzung für das Einsetzen von Cloud Volumes ONTAP VM-Instanzen in lokal redundantem Storage (LRS) mit einzelnen Verfügbarkeitszonen (AZ) in Azure ist die Aktivierung der  `Microsoft.Compute/VMOrchestratorZonalMultiFD`Funktion für Ihre Abonnements. Im Hochverfügbarkeitsmodus (HA) ermöglicht diese Funktion das Einsetzen von Knoten in separaten Fehlerdomänen innerhalb derselben Verfügbarkeitszone.
 
 Wenn Sie diese Funktion nicht aktivieren, erfolgt keine zonale Bereitstellung und die vorherige nicht zonale LRS-Bereitstellung wird wirksam.
 
 Informationen zum VM Deployment in einer einzelnen Verfügbarkeitszone finden Sie unter link:concept-ha-azure.html["Hochverfügbarkeitspaare in Azure"].
 
-Führen Sie diese Schritte als Benutzer mit „Eigentümer“-Berechtigungen aus:
+
+NOTE: Die Ausführung dieser Aufgabe erfolgt als Benutzer mit "Owner"-Berechtigungen.
 
 .Schritte
-. Greifen Sie über das Azure-Portal auf Azure Cloud Shell zu.  Weitere Informationen finden Sie im https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Microsoft Azure-Dokumentation: Erste Schritte mit Azure Cloud Shell"^] .
-. Registrieren Sie sich für die `Microsoft.Compute/VMOrchestratorZonalMultiFD` Funktion, indem Sie diesen Befehl ausführen:
+. Der Zugriff auf Azure Cloud Shell erfolgt über das Azure portal. Ausführliche Anweisungen finden sich in der https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Microsoft Azure-Dokumentation: Erste Schritte mit Azure Cloud Shell"^].
+. Für die Registrierung der `Microsoft.Compute/VMOrchestratorZonalMultiFD` Funktion sind zunächst der Kontobereich festzulegen und anschließend die Funktion zu registrieren:
 +
-[]
-====
-az account set -s _<Azure_subscription_name_or_ID>_ az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
-
-====
-. Der Registrierungsstatus kann mit diesem Befehl überprüft werden; die Ausgabe entspricht in etwa dem folgenden Beispiel:
+[source, cli]
+----
+az account set -s _<Azure_subscription_name_or_ID>_
+az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
+----
+. Zum Überprüfen des Registrierungsstatus dient der Befehl `az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute`. Bei erfolgreicher Registrierung sieht die Ausgabe ähnlich wie in diesem Beispiel aus:
 +
-[]
-====
-az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute { "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD", "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD", "properties": { "state": "Registered" }, "type": "Microsoft.Features/providers/features" }
-
-====
+[source, cli]
+----
+{
+  "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD",
+  "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD",
+  "properties": {
+    "state": "Registered"
+  },
+  "type": "Microsoft.Features/providers/features"
+}
+----
 

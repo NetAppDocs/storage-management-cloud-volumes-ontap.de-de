@@ -144,6 +144,7 @@ includedPermissions:
 - compute.instanceGroups.get
 - compute.instances.get
 - compute.regionBackendServices.get
+- compute.resourcePolicies.get
 - config.deployments.create
 - config.deployments.get
 - config.deployments.getLock
@@ -175,7 +176,7 @@ Wenn Sie das Tool im privaten Modus oder in einer geschützten Umgebung ausführ
 .Zusätzliche Berechtigungen für projektübergreifende Deployments (Console Agent in einem Projekt, Cloud Volumes ONTAP in einem anderen)
 [%collapsible]
 ====
-Bei einem projektübergreifenden Deployment erstellen Sie die zuvor genannte YAML-Datei für das Projekt des Console Agent. Sie müssen eine zweite YAML-Datei mit den folgenden Berechtigungen für das Projekt erstellen, in dem sich die Cloud Volumes ONTAP Ressourcen befinden:
+Bei einem projektübergreifenden Deployment erstellen Sie die zuvor genannte YAML-Datei für das Projekt des Console agent. Für das Projekt, in dem sich die Cloud Volumes ONTAP Ressourcen befinden, wird eine zweite YAML-Datei mit den folgenden Berechtigungen benötigt:
 
 [source, cli]
 ----
@@ -190,6 +191,7 @@ includedPermissions:
 - compute.instanceGroups.get
 - compute.instances.get
 - compute.regionBackendServices.get
+- compute.resourcePolicies.get
 - deploymentmanager.deployments.get
 - deploymentmanager.deployments.list
 - deploymentmanager.manifests.get
